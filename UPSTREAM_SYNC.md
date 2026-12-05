@@ -4,9 +4,9 @@ Maintained by the `dmenu-upstream-sync` skill. A hint, not the source of truth -
 
 Upstream: <https://git.suckless.org/dmenu>, `upstream/master`.
 Fork point: `86f0b51` - remove extra newline (2024-10-30)
-High-water mark: `7c0334d` `check integer overflow for multiplication before realloc` (every row up to and including this one is decided)
+High-water mark: `bfb0716` `getline: add check for len > 0` (every row up to and including this one is decided)
 Upstream HEAD when last checked: `bfb0716` `getline: add check for len > 0` (2026-12-05)
-Remaining: `1` (`pending` and `asked` rows)
+Remaining: `0` (`pending` and `asked` rows)
 
 Statuses: `pending` (not looked at yet), `applied` (landed as upstream wrote it, conflicts resolved
 the usual way), `adapted` (landed, but reshaped for the fork), `partial` (part landed, part
@@ -34,7 +34,7 @@ Special handling.
 | 8 | 2026-09-13 | `61e0072` | upstream | keypress, check if len > 0 just in case before reading buf | applied | as-is | `9a1c925` | Earlier sync, found by subject at setup. Identical diff. |
 | 9 | 2026-10-16 | `8627d0c` | upstream | check return value of XCreateIC() | applied | as-is | `89b8673` | Clean cherry-pick into `setup()`. |
 | 10 | 2026-10-27 | `7c0334d` | upstream | check integer overflow for multiplication before realloc | applied | as-is | `7bf4c92` | Clean cherry-pick; lands in the fork's `readstdin()`, which reads with `getdelim(..., sep, ...)` instead of `getline()`. |
-| 11 | 2026-10-27 | `bfb0716` | upstream | getline: add check for len > 0 | pending | | - | |
+| 11 | 2026-10-27 | `bfb0716` | upstream | getline: add check for len > 0 | applied | as-is | `2089d10` | Conflict in `readstdin()`: the fork strips `sep` (not `'\n'`) with `line[--len]` and trims trailing newlines for `-sep`. Kept the fork's lines and added `len > 0 &&` to the `sep` check; the fork's newline-trimming loop already checks `len > 0`. |
 
 ## Special handling
 
