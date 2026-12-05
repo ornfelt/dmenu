@@ -878,7 +878,7 @@ readstdin(void)
 			if (!(items = realloc(items, itemsiz * sizeof(*items))))
 				die("cannot realloc %zu bytes:", itemsiz * sizeof(*items));
 		}
-		if (line[len - 1] == sep)
+		if (len > 0 && line[len - 1] == sep)
 			line[--len] = '\0';
 		/* an item of several lines (-sep) ends with its last line */
 		while (sep != '\n' && len > 0 && line[len - 1] == '\n')
